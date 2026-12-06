@@ -75,26 +75,27 @@ metadata/_custom_type_script = "uid://dbae0mompfbgi"
 
 [sub_resource type="Resource" id="Resource_0odxb"]
 script = ExtResource("4_d13ii")
-weak = 3
+weak = 20
+standard = 8
 strong = 0
-gold = 2
-shield = 0
+gold = 10
 metadata/_custom_type_script = "uid://8lmimpc66oma"
 
 [sub_resource type="Resource" id="Resource_lswn8"]
 script = ExtResource("4_d13ii")
-weak = 5
-standard = 12
-strong = 4
-gold = 7
+weak = 2
+standard = 25
+strong = 3
+gold = 10
+shield = 2
 metadata/_custom_type_script = "uid://8lmimpc66oma"
 
 [sub_resource type="Resource" id="Resource_a6jrf"]
 script = ExtResource("4_d13ii")
 weak = 0
-standard = 6
-strong = 10
-shield = 2
+standard = 10
+strong = 25
+gold = 0
 metadata/_custom_type_script = "uid://8lmimpc66oma"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r30ga"]
