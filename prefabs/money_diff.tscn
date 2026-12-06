@@ -44,10 +44,10 @@ tracks/0/path = NodePath(".:position:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.3),
+"times": PackedFloat32Array(0.033333335, 1.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, -80.0]
+"values": [-45.0, -125.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -91,7 +91,7 @@ anchor_bottom = 0.5
 offset_left = -68.5
 offset_top = -21.0
 offset_right = 68.5
-offset_bottom = 76.0
+offset_bottom = 75.99841
 grow_horizontal = 2
 grow_vertical = 2
 text = "+20$"
