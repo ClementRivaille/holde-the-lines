@@ -56,6 +56,8 @@ func set_type(value: BlockProperties.BlockType):
 	}[_type]
 
 func validate_line():
+	collideable = false
+	collision_layer = 0
 	create_tween().tween_property(valid_sprite, "modulate", Color(Color.WHITE, 1), LINE_VALIDATION_DURATION
 		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 
