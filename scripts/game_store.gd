@@ -236,11 +236,12 @@ func check_line():
 		for block_id in movements.keys():
 			move_block.emit(block_id, movements[block_id])
 
-func hit_block(id: int, dmg: int):
-	if !block_pool_instance.block_exists(id): return
+func hit_block(id: int, dmg: int) -> int:
+	if !block_pool_instance.block_exists(id): return 0
 
 	var block := block_pool_instance.get_block_by_id(id)
-	block.hp = max(0, block.hp - dmg)
+	var block_hp := block.hp
+	block.hp = max(0, block_hp - dmg)
 	if block.hp > 0:
 		damage_block.emit(block)
 	else:
@@ -249,6 +250,9 @@ func hit_block(id: int, dmg: int):
 		destroy_block.emit(id)
 		if is_dragging:
 			check_tetromino_drop_position(cursor_position.x, cursor_position.y)
+
+	# Return inflicted damages
+	return min(block_hp, dmg)
 
 func hit_city(damages: int):
 	if state != GameState.PLAYING: return
