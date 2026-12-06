@@ -53,7 +53,7 @@ func spawn_meteorite():
 	meteorites_parent.add_child(meteorite)
 	var difficulty := GameStoreInstance.get_current_difficulty()
 	meteorite.set_strength(randf_range(difficulty.min_meteorite_strength, difficulty.max_meteorite_strength))
-	meteorite.set_break_through(true)
+	meteorite.set_break_through(randf() < difficulty.break_through_chances)
 
 	meteorite.on_delete.connect(on_delete_meteorite)
 	meteorite.on_explode.connect(on_meteorite_explode)
