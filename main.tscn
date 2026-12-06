@@ -195,13 +195,13 @@ texture_margin_right = 48.0
 texture_margin_bottom = 22.0
 modulate_color = Color(0.27029997, 0.51, 0.28627998, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lswn8"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gngh3"]
 texture = ExtResource("21_0odxb")
 texture_margin_left = 50.0
-texture_margin_top = 38.0
+texture_margin_top = 36.0
 texture_margin_right = 48.0
-texture_margin_bottom = 41.0
-modulate_color = Color(0.3774, 0.51, 0.38624, 1)
+texture_margin_bottom = 22.0
+modulate_color = Color(0.3764706, 0.50980395, 0.38431373, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ekn1r"]
 line_spacing = -96.185
@@ -725,12 +725,13 @@ anchor_right = 0.5
 anchor_bottom = 0.8425926
 grow_horizontal = 2
 grow_vertical = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.98234254, 0.9823423, 0.9823424, 1)
 theme_override_fonts/font = ExtResource("37_d2t1y")
 theme_override_font_sizes/font_size = 60
 theme_override_styles/normal = SubResource("StyleBoxTexture_0odxb")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_0odxb")
-theme_override_styles/hover = SubResource("StyleBoxTexture_lswn8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gngh3")
 text = "Click to start"
 metadata/_edit_use_anchors_ = true
 
@@ -848,6 +849,7 @@ offset_top = 0.12200928
 offset_right = 100.0
 offset_bottom = -0.17800903
 grow_horizontal = 2
+mouse_default_cursor_shape = 2
 text = "Restart"
 flat = true
 metadata/_edit_use_anchors_ = true

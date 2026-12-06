@@ -117,6 +117,7 @@ func grab():
 	for block: BlockPiece in get_children():
 		block.set_placeable(false)
 	GameStoreInstance.grab_tetromino(_shape)
+	Input.set_default_cursor_shape(Input.CURSOR_DRAG)
 
 func _build_shape() -> void:
 	var nb_moved: int = 0

@@ -15,8 +15,11 @@ func _ready() -> void:
 
 	pressed.connect(on_click)
 	GameStoreInstance.on_drop.connect(on_drop)
+	GameStoreInstance.on_drag.connect(on_drag)
 	GameStoreInstance.money_updated.connect(on_money_updated)
 	GameStoreInstance.game_over.connect(on_game_over)
+
+	set_default_cursor_shape(CursorShape.CURSOR_POINTING_HAND)
 
 func init(with_price: int, with_level: int):
 	price = with_price
@@ -41,6 +44,13 @@ func get_random_blocks() -> Array[BlockProperties.BlockType]:
 func on_click():
 	_tetromino.grab()
 
+func on_drag():
+	if !_tetromino.is_grabbed(): return
+	set_default_cursor_shape(CursorShape.CURSOR_DRAG)
+	Input.set_default_cursor_shape(Input.CURSOR_DRAG)
+
+
+
 func on_drop(placed: bool):
 	if !_tetromino.is_grabbed(): return
 
@@ -53,6 +63,9 @@ func on_drop(placed: bool):
 		_tetromino.shape_type = get_random_shape()
 		_tetromino.block_types = get_random_blocks()
 		_tetromino.reset()
+
+	set_default_cursor_shape(CursorShape.CURSOR_POINTING_HAND)
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 func on_money_updated(money: int, _diff: int):
 	if money < price && !disabled:
