@@ -19,6 +19,7 @@ config/icon="uid://0xkpkgjvyhtd"
 
 GameStoreInstance="*uid://2kc1dfs1pxrb"
 AnimCoordinator="*uid://bedm4nscky7ov"
+TooltipStore="*uid://cub0tip3y3dul"
 
 [display]
 

@@ -5,6 +5,7 @@
 
 [node name="ShopButton" type="Button" unique_id=1949536979]
 custom_minimum_size = Vector2(212, 212)
+mouse_filter = 1
 action_mode = 0
 icon = ExtResource("1_g7nvd")
 flat = true

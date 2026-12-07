@@ -4,9 +4,6 @@ class_name BlockPiece
 const BLOCK_SIZE: float = 48
 const LINE_VALIDATION_DURATION: float = .7
 
-@export var unplaceable_opacity: float = 0.5
-@export var plaecable_opacity: float = 1.0
-
 @export var standardTexture: Texture2D
 @export var weakTexture: Texture2D
 @export var strongTexture: Texture2D
@@ -42,8 +39,8 @@ func _ready() -> void:
 	anim_mask.modulate = Color.TRANSPARENT
 	collision_layer = 0
 
-func set_placeable(placeable: bool):
-	modulate = Color(Color.WHITE, plaecable_opacity if placeable else unplaceable_opacity)
+	mouse_entered.connect(on_hover)
+	mouse_exited.connect(on_mouse_exit)
 
 func set_type(value: BlockProperties.BlockType):
 	_type = value
@@ -83,3 +80,9 @@ func explode() -> GPUParticles2D:
 
 func activate():
 	animate_mask(activate_color)
+
+func on_hover():
+	TooltipStore.hover_block(_type)
+
+func on_mouse_exit():
+	TooltipStore.cursor_leave()

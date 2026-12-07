@@ -42,8 +42,8 @@
 [ext_resource type="AudioStream" uid="uid://7l1kvkikrcir" path="res://audio/hold-the-line_bg-music.ogg" id="23_d13ii"]
 [ext_resource type="Texture2D" uid="uid://br00ph2sqaa2b" path="res://sprites/notification-frame.png" id="24_a6jrf"]
 [ext_resource type="Script" uid="uid://cmdbrmcfw4lud" path="res://scripts/end_screen.gd" id="24_xuqvo"]
+[ext_resource type="Script" uid="uid://cj0vu8vmh3bo4" path="res://scripts/info_screen.gd" id="32_gngh3"]
 [ext_resource type="FontFile" uid="uid://dgup7axsohp5n" path="res://fonts/dhurjati.ttf" id="37_d2t1y"]
-[ext_resource type="Script" uid="uid://clfbx1762tsly" path="res://scripts/controls_instructions.gd" id="41_gngh3"]
 
 [sub_resource type="Resource" id="Resource_getpj"]
 script = ExtResource("3_ryguw")
@@ -75,10 +75,11 @@ metadata/_custom_type_script = "uid://dbae0mompfbgi"
 
 [sub_resource type="Resource" id="Resource_0odxb"]
 script = ExtResource("4_d13ii")
-weak = 20
+weak = 24
 standard = 8
 strong = 0
 gold = 10
+shield = 2
 metadata/_custom_type_script = "uid://8lmimpc66oma"
 
 [sub_resource type="Resource" id="Resource_lswn8"]
@@ -86,7 +87,7 @@ script = ExtResource("4_d13ii")
 weak = 2
 standard = 25
 strong = 3
-gold = 10
+gold = 8
 shield = 2
 metadata/_custom_type_script = "uid://8lmimpc66oma"
 
@@ -163,6 +164,19 @@ sources/0 = SubResource("TileSetAtlasSource_1bvp3")
 font = ExtResource("21_1u8w0")
 font_size = 90
 font_color = Color(0.44705668, 0.86, 0.28379998, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvvjn"]
+bg_color = Color(0.056291588, 0.056291603, 0.056291595, 0.64705884)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_j6n0j"]
+line_spacing = -10.0
+font = ExtResource("37_d2t1y")
+font_size = 31
+font_color = Color(0.4984, 0.89, 0.60282665, 0.75686276)
 
 [sub_resource type="Gradient" id="Gradient_dg77c"]
 offsets = PackedFloat32Array(0, 0.52554744, 1)
@@ -323,10 +337,6 @@ _data = {
 &"pop-in": SubResource("Animation_xuqvo"),
 &"pop-out": SubResource("Animation_qsp4k")
 }
-
-[sub_resource type="LabelSettings" id="LabelSettings_j6n0j"]
-font = ExtResource("37_d2t1y")
-font_size = 31
 
 [node name="Main" type="Node2D" unique_id=626972420]
 
@@ -489,6 +499,7 @@ anchor_bottom = 0.9011852
 offset_top = -5.0
 offset_right = 0.64001465
 offset_bottom = -5.2800293
+mouse_filter = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="ShopShelf" parent="UICanva/Shop" unique_id=1082238481 instance=ExtResource("14_1u8w0")]
@@ -497,11 +508,8 @@ price = 5
 
 [node name="ShopShelf2" parent="UICanva/Shop" unique_id=396743517 instance=ExtResource("14_1u8w0")]
 layout_mode = 1
-anchors_preset = 14
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = 0.0
-offset_bottom = 0.0
 grow_horizontal = 2
 price = 10
 level = 1
@@ -566,6 +574,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="DiffAnchorCost" type="Control" parent="UICanva/MoneyScreen" unique_id=665411094]
 layout_mode = 1
+anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
@@ -577,6 +586,7 @@ grow_vertical = 2
 
 [node name="DiffAnchorGain" type="Control" parent="UICanva/MoneyScreen" unique_id=1085646323]
 layout_mode = 1
+anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
@@ -590,23 +600,68 @@ grow_vertical = 2
 wait_time = 0.05
 one_shot = true
 
-[node name="Screen" type="NinePatchRect" parent="UICanva" unique_id=900186025]
-visible = false
+[node name="InfoScreen" type="Panel" parent="UICanva" unique_id=1651247581]
 anchors_preset = -1
 anchor_left = 0.74300003
-anchor_top = 0.656
+anchor_top = 0.68100005
 anchor_right = 0.97800004
-anchor_bottom = 0.86700004
+anchor_bottom = 0.90998983
 offset_left = -0.5600586
 offset_top = 0.5199585
 offset_right = -0.76013184
 offset_bottom = 0.21099854
-texture = ExtResource("7_272bh")
-region_rect = Rect2(0, 0, 128, 128)
-patch_margin_left = 32
-patch_margin_top = 32
-patch_margin_right = 32
-patch_margin_bottom = 32
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvvjn")
+script = ExtResource("32_gngh3")
+weak_tooltip = "Weak defense block.
+Will break after a few hit."
+standard_tooltip = "Standard defense block.
+Pretty robust."
+strong_tooltip = "Strong defense block.
+Can sustain a lot of damage."
+gold_tooltip = "Gold block. Earns 2$ after a wave.
+Very fragile."
+shield_tooltip = "Shield block. Repairs the city dome after a wave. Breaks easily."
+metadata/_edit_use_anchors_ = true
+
+[node name="Controls" type="Label" parent="UICanva/InfoScreen" unique_id=1719148321]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+text = "Drag and drop pieces with left click
+Rotate with right click while holding"
+label_settings = SubResource("LabelSettings_j6n0j")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="UICanva/InfoScreen" unique_id=1642386272]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -1.0
+offset_bottom = 1.0
+color = Color(0.3808, 0.68, 0.47554666, 0.15686275)
+
+[node name="Tooltips" type="Label" parent="UICanva/InfoScreen" unique_id=1509200416]
+custom_minimum_size = Vector2(411, 0)
+custom_maximum_size = Vector2(411, -1)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+label_settings = SubResource("LabelSettings_j6n0j")
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
 
 [node name="ShieldLevel" type="Control" parent="UICanva" unique_id=237316184]
 layout_mode = 3
@@ -899,22 +954,6 @@ vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UICanva/EndScreen" unique_id=227865878]
 libraries/ = SubResource("AnimationLibrary_qsp4k")
-
-[node name="Controls" type="Label" parent="UICanva" unique_id=1719148321]
-anchors_preset = -1
-anchor_left = 0.74010414
-anchor_top = 0.23425926
-anchor_right = 0.95416665
-anchor_bottom = 0.64444447
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Drag and drop pieces with left click
-Rotate with right click while holding"
-label_settings = SubResource("LabelSettings_j6n0j")
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("41_gngh3")
-metadata/_edit_use_anchors_ = true
 
 [node name="WavesSpawners" type="Node2D" parent="." unique_id=501644061]
 position = Vector2(0, -300)

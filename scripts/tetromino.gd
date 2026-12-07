@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 class_name Tetromino
 
 var T_SHAPE: Array[Array] = [
@@ -67,7 +67,7 @@ const ALL_SHAPES: Array[Tetromino.SHAPE_TYPE] = [
 	BlockProperties.BlockType.STANDARD,
 	BlockProperties.BlockType.STANDARD
 ]
-@export var piece_prefab: PackedScene = preload("res://prefabs/block_piece.tscn")
+@export var piece_prefab: PackedScene = preload("res://prefabs/block_texture.tscn")
 
 var _shape: Array[Array] = []
 var _nbBlocks: int = 0
@@ -77,6 +77,7 @@ var _grabbed := false
 
 func _ready() -> void:
 	GameStoreInstance.on_tetromino_placeable.connect(on_placeable)
+	mouse_filter = Control.MOUSE_FILTER_PASS
 
 func build():
 	# Init shape with rotation
@@ -100,10 +101,10 @@ func build():
 
 	# Instantiate blocks
 	for i in _nbBlocks:
-		var block: BlockPiece = piece_prefab.instantiate()
+		var block: BlockTexture = piece_prefab.instantiate()
 		add_child(block)
-		block.block_id = block_props[i].id
 		block.set_type(block_props[i].type)
+		block.block_id = block_props[i].id
 
 	_build_shape()
 
@@ -114,8 +115,9 @@ func reset():
 
 func grab():
 	_grabbed = true
-	for block: BlockPiece in get_children():
+	for block: BlockTexture in get_children():
 		block.set_placeable(false)
+		block.set_grabbed(true)
 	GameStoreInstance.grab_tetromino(_shape)
 	Input.set_default_cursor_shape(Input.CURSOR_DRAG)
 
@@ -128,14 +130,15 @@ func _build_shape() -> void:
 			var has_block: bool = _shape[row_idx][col_idx] >= 0
 			if has_block:
 				var block_id: int = _shape[row_idx][col_idx]
-				var block_idx: int = get_children().find_custom(func (b: BlockPiece): return b.block_id == block_id)
+				var block_idx: int = get_children().find_custom(func (b: BlockTexture): return b.block_id == block_id)
 				assert(block_idx != -1, "ERROR: Block %s not instantiated" % block_id)
-				var block: Node2D = get_child(block_idx)
-				block.position.x = (col_idx - center) * BlockPiece.BLOCK_SIZE
-				block.position.y = (row_idx - center) * BlockPiece.BLOCK_SIZE
+				var block: Control = get_child(block_idx)
+				block.position.x = (col_idx - center) * BlockPiece.BLOCK_SIZE - BlockPiece.BLOCK_SIZE / 2
+				block.position.y = (row_idx - center) * BlockPiece.BLOCK_SIZE - BlockPiece.BLOCK_SIZE / 2
 
 				nb_moved += 1
 				if nb_moved >= _nbBlocks: return
+
 
 
 func _rotate_shape(shape: Array[Array]) -> Array[Array]:
@@ -173,13 +176,14 @@ func _rotate():
 func on_placeable(placeable: bool, _target: Array[Vector2i]):
 	if !_grabbed: return
 
-	for block: BlockPiece in get_children():
+	for block: BlockTexture in get_children():
 		block.set_placeable(placeable)
 
 func drop():
 	_grabbed = false
-	for block: BlockPiece in get_children():
+	for block: BlockTexture in get_children():
 		block.set_placeable(true)
+		block.set_grabbed(false)
 
 func is_grabbed() -> bool:
 	return _grabbed

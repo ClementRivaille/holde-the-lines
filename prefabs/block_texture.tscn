@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bujddir3dj4jv"]
+
+[ext_resource type="Texture2D" uid="uid://brskhlwi083u7" path="res://sprites/block-standard.png" id="1_j63yh"]
+[ext_resource type="Script" uid="uid://3nxsqxjh2g0o" path="res://scripts/block_texture.gd" id="2_q7oib"]
+[ext_resource type="Texture2D" uid="uid://cqivrmek7slww" path="res://sprites/block-weak.png" id="3_ad1po"]
+[ext_resource type="Texture2D" uid="uid://cjy7saexqdy3x" path="res://sprites/block-strong.png" id="4_pi48d"]
+[ext_resource type="Texture2D" uid="uid://dil6wqbwlpmfd" path="res://sprites/block-gold.png" id="5_5dtjd"]
+[ext_resource type="Texture2D" uid="uid://0xkpkgjvyhtd" path="res://sprites/block-shield.png" id="6_dlo1c"]
+
+[node name="BlockTexture" type="TextureRect" unique_id=1472366362]
+custom_minimum_size = Vector2(48, 48)
+custom_maximum_size = Vector2(48, 48)
+anchors_preset = -1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+texture = ExtResource("1_j63yh")
+stretch_mode = 4
+script = ExtResource("2_q7oib")
+standardTexture = ExtResource("1_j63yh")
+weakTexture = ExtResource("3_ad1po")
+strongTexture = ExtResource("4_pi48d")
+goldTexture = ExtResource("5_5dtjd")
+shieldTexture = ExtResource("6_dlo1c")

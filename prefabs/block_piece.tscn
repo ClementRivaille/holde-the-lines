@@ -68,6 +68,7 @@ color_initial_ramp = SubResource("GradientTexture1D_uk7cd")
 [node name="BlockPiece" type="StaticBody2D" unique_id=1811430769]
 collision_layer = 0
 collision_mask = 2
+input_pickable = true
 script = ExtResource("1_al33w")
 standardTexture = ExtResource("2_qtiyv")
 weakTexture = ExtResource("3_dqmjn")
