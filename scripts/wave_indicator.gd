@@ -42,5 +42,5 @@ func on_update_wave_time(remaining: float):
 	time_bar.anchor_left = lerpf(0.5, 0, remaining)
 	time_bar.anchor_right = lerpf(0.5, 1, remaining)
 
-func on_game_over():
+func on_game_over(_victory: bool):
 	visible = false

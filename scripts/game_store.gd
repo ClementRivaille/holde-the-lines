@@ -11,12 +11,13 @@ const LINE_BONUS := 1.5
 const GOLD_GAIN := 2
 const CITY_INCOME = 20
 const SHIELD_BLOCK_GAIN := 20
+const MAX_WAVE = 10
 
 enum GameState { START_SCREEN, PLAYING, END_SCREEN }
 
 signal block_pool_initiated
 signal game_started
-signal game_over
+signal game_over(victory: bool)
 signal game_reset
 
 signal on_drag
@@ -272,6 +273,10 @@ func stop_wave():
 	wave_stopped.emit()
 
 func end_wave():
+	if wave_number >= MAX_WAVE:
+		game_over.emit(true)
+		return
+
 	var gain := CITY_INCOME
 	var extra_hp := 0
 	AnimCoordinator.queue_animation(AnimationProperties.new(AnimationProperties.AnimationKind.CITY_INCOME))
@@ -318,7 +323,7 @@ func end_game():
 
 	wave_active = false
 	state = GameState.END_SCREEN
-	game_over.emit()
+	game_over.emit(false)
 
 func restart_game():
 	block_pool_instance.clear()

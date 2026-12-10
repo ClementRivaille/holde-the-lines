@@ -508,6 +508,7 @@ price = 5
 
 [node name="ShopShelf2" parent="UICanva/Shop" unique_id=396743517 instance=ExtResource("14_1u8w0")]
 layout_mode = 1
+anchors_preset = 14
 anchor_top = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
@@ -613,11 +614,11 @@ offset_bottom = 0.21099854
 theme_override_styles/panel = SubResource("StyleBoxFlat_pvvjn")
 script = ExtResource("32_gngh3")
 weak_tooltip = "Weak defense block.
-Will break after a few hit."
+Will break after a few hits."
 standard_tooltip = "Standard defense block.
 Pretty robust."
-strong_tooltip = "Strong defense block.
-Can sustain a lot of damage."
+strong_tooltip = "Strong defense block
+Can resist a lot of damage"
 gold_tooltip = "Gold block. Earns 2$ after a wave.
 Very fragile."
 shield_tooltip = "Shield block. Repairs the city dome after a wave. Breaks easily."
@@ -841,10 +842,15 @@ anchor_right = 0.97302085
 anchor_bottom = 0.65555555
 offset_right = 0.79992676
 script = ExtResource("24_xuqvo")
+defeat_color = Color(0.6117647, 0.23137255, 0.22745098, 1)
+victory_color = Color(0.13725491, 0.22745098, 0.52156866, 1)
+victory_description = "Congratulation!
+You survived all %s waves
+Thank you for playing"
 metadata/_edit_use_anchors_ = true
 
 [node name="Frame" type="NinePatchRect" parent="UICanva/EndScreen" unique_id=1183941127]
-self_modulate = Color(0.61, 0.23210502, 0.2257, 1)
+self_modulate = Color(0.13725491, 0.22745098, 0.52156866, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -886,6 +892,8 @@ autowrap_mode = 3
 metadata/_edit_use_anchors_ = true
 
 [node name="Description" type="Label" parent="UICanva/EndScreen/Content" unique_id=829230981]
+custom_minimum_size = Vector2(397, 0)
+custom_maximum_size = Vector2(397, -1)
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.349
@@ -899,6 +907,7 @@ text = "Wave 6 had the better of you"
 label_settings = SubResource("LabelSettings_r7mgy")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Button" type="Button" parent="UICanva/EndScreen/Content" unique_id=1640975870]
 layout_mode = 1

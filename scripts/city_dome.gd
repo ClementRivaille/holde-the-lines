@@ -49,9 +49,10 @@ func on_animation(anim: AnimationProperties):
 	if anim.kind == AnimationProperties.AnimationKind.CITY_INCOME:
 		AnimCoordinator.play_gold_animation(Vector2(global_position.x, global_position.y - coins_offset), true)
 
-func on_game_over():
-	sprite.visible = false
-	smokes.restart()
+func on_game_over(victory: bool):
+	if !victory:
+		sprite.visible = false
+		smokes.restart()
 
 func on_reset():
 	sprite.visible = true

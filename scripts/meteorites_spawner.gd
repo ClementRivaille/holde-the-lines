@@ -76,6 +76,7 @@ func on_wave_stopped():
 	active = false
 	_wave_ending = is_main
 
-func on_game_end():
-	active = false
-	_wave_ending = false
+func on_game_end(_victory: bool):
+	if active:
+		active = false
+		_wave_ending = false

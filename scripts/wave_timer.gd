@@ -27,7 +27,7 @@ func on_wave_start(_number: int):
 func on_wave_end():
 	start(time_before_wave)
 
-func on_game_over():
+func on_game_over(_victory: bool):
 	stop()
 
 func _process(_delta: float) -> void:

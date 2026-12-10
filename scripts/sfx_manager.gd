@@ -35,8 +35,11 @@ func on_rain_start(_number: int):
 func on_rain_stop():
 	create_tween().tween_property(meteorite_sfx, "volume_db", -80.0, rain_fade_out)
 
-func on_game_over():
-	game_over_sfx.play()
+func on_game_over(victory: bool):
+	if victory:
+		newLine_sfx.play_sfx()
+	else:
+		game_over_sfx.play()
 	if meteorite_sfx.volume_db == grumble_volume:
 		on_rain_stop()
 

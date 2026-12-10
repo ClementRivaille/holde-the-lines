@@ -75,7 +75,7 @@ func on_money_updated(money: int, _diff: int):
 		disabled = false
 		modulate = Color.WHITE
 
-func on_game_over():
+func on_game_over(_victory: bool):
 	disabled = true
 	modulate = Color(Color.WHITE, alpha_disabled)
 
