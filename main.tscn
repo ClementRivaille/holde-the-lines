@@ -39,6 +39,7 @@
 [ext_resource type="Texture2D" uid="uid://dpdlvo05aleo2" path="res://sprites/small-frame.png" id="21_0odxb"]
 [ext_resource type="FontFile" uid="uid://bcohfsel21agy" path="res://fonts/iuwave-scanlines-regular-cyrillic-latin.otf" id="21_1u8w0"]
 [ext_resource type="Script" uid="uid://b8034acxa3m5n" path="res://scripts/title_screen.gd" id="21_lswn8"]
+[ext_resource type="Texture2D" uid="uid://dmex0accwnrd5" path="res://sprites/city-cracks-4.png" id="23_0n3wm"]
 [ext_resource type="AudioStream" uid="uid://7l1kvkikrcir" path="res://audio/hold-the-line_bg-music.ogg" id="23_d13ii"]
 [ext_resource type="Texture2D" uid="uid://br00ph2sqaa2b" path="res://sprites/notification-frame.png" id="24_a6jrf"]
 [ext_resource type="Script" uid="uid://cmdbrmcfw4lud" path="res://scripts/end_screen.gd" id="24_xuqvo"]
@@ -430,7 +431,7 @@ collision_mask = 3
 script = ExtResource("3_yaehf")
 damage_modulate = Color(0.81960785, 0.18039216, 0.22352941, 1)
 hit_duration = 0.4
-cracks_textures = Array[Texture2D]([ExtResource("4_cegan"), ExtResource("5_82xsv"), ExtResource("3_vivmo")])
+cracks_textures = Array[Texture2D]([ExtResource("4_cegan"), ExtResource("5_82xsv"), ExtResource("3_vivmo"), ExtResource("23_0n3wm")])
 coins_offset = 50.0
 
 [node name="Sprite" type="Sprite2D" parent="City" unique_id=344714053]
@@ -438,7 +439,7 @@ scale = Vector2(0.77559316, 0.77559316)
 texture = ExtResource("8_5vw27")
 
 [node name="Cracks" type="Sprite2D" parent="City/Sprite" unique_id=1838293233]
-texture = ExtResource("3_vivmo")
+texture = ExtResource("23_0n3wm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="City" unique_id=863509409]
 position = Vector2(2, -10)
@@ -511,6 +512,8 @@ layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
 anchor_bottom = 0.5
+offset_top = 0.0
+offset_bottom = 0.0
 grow_horizontal = 2
 price = 10
 level = 1
