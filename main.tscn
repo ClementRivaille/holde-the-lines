@@ -428,6 +428,7 @@ texture = ExtResource("1_272bh")
 position = Vector2(960, 1097)
 collision_layer = 3
 collision_mask = 3
+input_pickable = true
 script = ExtResource("3_yaehf")
 damage_modulate = Color(0.81960785, 0.18039216, 0.22352941, 1)
 hit_duration = 0.4
@@ -624,7 +625,9 @@ strong_tooltip = "Strong defense block
 Can resist a lot of damage"
 gold_tooltip = "Gold block. Earns 2$ after a wave.
 Very fragile."
-shield_tooltip = "Shield block. Repairs the city dome after a wave. Breaks easily."
+shield_tooltip = "Shield block. Repairs the city after a wave. Breaks easily."
+city_tooltip = "The City. Must be protected.
+Earns 20$ after each wave."
 metadata/_edit_use_anchors_ = true
 
 [node name="Controls" type="Label" parent="UICanva/InfoScreen" unique_id=1719148321]

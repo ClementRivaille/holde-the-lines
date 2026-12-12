@@ -16,6 +16,10 @@ var _tween: Tween = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	cracks.visible = false
+
+	mouse_entered.connect(on_mouse_enter)
+	mouse_exited.connect(on_mouse_exit)
+
 	GameStoreInstance.city_damaged.connect(on_city_damaged)
 	GameStoreInstance.city_heal.connect(on_city_heal)
 	GameStoreInstance.game_over.connect(on_game_over)
@@ -58,3 +62,9 @@ func on_reset():
 	sprite.visible = true
 	smokes.emitting = false
 	update_cracks(GameStore.CITY_HP_TOTAL)
+
+func on_mouse_enter():
+	TooltipStore.hover_city()
+
+func on_mouse_exit():
+	TooltipStore.leave_city()

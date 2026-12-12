@@ -3,6 +3,8 @@ class_name TooltipState
 
 signal block_hover(block: BlockProperties.BlockType)
 signal hover_end
+signal city_hover
+signal exit_city
 
 var _stack: Array[BlockProperties.BlockType]
 
@@ -15,3 +17,9 @@ func cursor_leave():
 	_stack.remove_at(0)
 	if _stack.size() == 0:
 		hover_end.emit()
+
+func hover_city():
+	city_hover.emit()
+
+func leave_city():
+	exit_city.emit()
