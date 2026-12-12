@@ -25,7 +25,8 @@ func _ready() -> void:
 func on_game_over(victory: bool):
 	frame.self_modulate = victory_color if victory else defeat_color
 	header.text = victory_header if victory else defeat_header
-	description.text = (victory_description if victory else defeat_description)%(GameStoreInstance.wave_number + 1)
+	var wave_number := GameStoreInstance.wave_number + (0 if victory else 1)
+	description.text = (victory_description if victory else defeat_description)%wave_number
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 	animation_player.play("pop-in")
