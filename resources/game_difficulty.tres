@@ -69,7 +69,14 @@ min_meteorite_strength = 0.3
 break_through_chances = 0.7
 metadata/_custom_type_script = "uid://b3ngk5qr661we"
 
+[sub_resource type="Resource" id="Resource_0pd0k"]
+script = ExtResource("2_hrsr0")
+wave = 11
+min_meteorite_strength = 0.4
+break_through_chances = 0.8
+metadata/_custom_type_script = "uid://b3ngk5qr661we"
+
 [resource]
 script = ExtResource("1_7wo2s")
-waves_difficulty = Array[ExtResource("2_hrsr0")]([SubResource("Resource_wy6jm"), SubResource("Resource_m6w01"), SubResource("Resource_0n3wm"), SubResource("Resource_fc27n"), SubResource("Resource_7wo2s"), SubResource("Resource_hrsr0"), SubResource("Resource_qnost"), SubResource("Resource_cdukb"), SubResource("Resource_giilu")])
+waves_difficulty = Array[ExtResource("2_hrsr0")]([SubResource("Resource_wy6jm"), SubResource("Resource_m6w01"), SubResource("Resource_0n3wm"), SubResource("Resource_fc27n"), SubResource("Resource_7wo2s"), SubResource("Resource_hrsr0"), SubResource("Resource_qnost"), SubResource("Resource_cdukb"), SubResource("Resource_giilu"), SubResource("Resource_0pd0k")])
 metadata/_custom_type_script = "uid://cvhuk8xf1of61"
