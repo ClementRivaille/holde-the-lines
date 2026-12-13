@@ -627,7 +627,7 @@ gold_tooltip = "Gold block. Earns 2$ after a wave.
 Very fragile."
 shield_tooltip = "Shield block. Repairs the city after a wave. Breaks easily."
 city_tooltip = "The City. Must be protected.
-Earns 20$ after each wave."
+Earns 25$ after each wave."
 metadata/_edit_use_anchors_ = true
 
 [node name="Controls" type="Label" parent="UICanva/InfoScreen" unique_id=1719148321]

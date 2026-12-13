@@ -9,9 +9,9 @@ const MONEY_START := 100
 const LINE_GAIN := 30
 const LINE_BONUS := 1.5
 const GOLD_GAIN := 2
-const CITY_INCOME = 20
+const CITY_INCOME = 25
 const SHIELD_BLOCK_GAIN := 20
-const MAX_WAVE = 10
+const MAX_WAVE = 12
 
 enum GameState { START_SCREEN, PLAYING, END_SCREEN }
 
