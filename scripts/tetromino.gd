@@ -119,6 +119,7 @@ func grab():
 		block.set_placeable(false)
 		block.set_grabbed(true)
 	GameStoreInstance.grab_tetromino(_shape)
+	TooltipStore.clear()
 	Input.set_default_cursor_shape(Input.CURSOR_DRAG)
 
 func _build_shape() -> void:

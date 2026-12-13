@@ -14,6 +14,7 @@ func hover_block(type: BlockProperties.BlockType):
 		block_hover.emit(type)
 
 func cursor_leave():
+	if _stack.size() == 0: return
 	_stack.remove_at(0)
 	if _stack.size() == 0:
 		hover_end.emit()
@@ -23,3 +24,7 @@ func hover_city():
 
 func leave_city():
 	exit_city.emit()
+
+func clear():
+	_stack.clear()
+	hover_end.emit()
